@@ -21,7 +21,7 @@
 #intro-lightning svg{position:absolute;inset:0;margin:auto;width:min(100%,177.778svh);aspect-ratio:16/9;filter:drop-shadow(0 0 5px #c1d4fa)}
 #intro-lightning g > path{fill:none;stroke:#edf2ff;stroke-linecap:round;stroke-linejoin:round}
 
-html{scroll-snap-type:none}#track{height:820svh}#stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#080807}
+html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#080807}
 #stage>section{position:absolute;inset:0;min-height:0;height:100%;opacity:0;pointer-events:none}#stage>section:first-child{opacity:1}#stage>section[data-active]{pointer-events:auto}
 #imoh img[alt="임오화변"]{filter:brightness(0) invert(1) drop-shadow(0 2px 12px #0007)}#intro-chest{filter:brightness(.78) drop-shadow(0 4px 9px #19100bd0);z-index:1}#imoh .caption{z-index:2;text-shadow:0 2px 10px #000}#intro-rain,#intro-lightning{z-index:2;pointer-events:none}#intro-lightning svg{height:100%;max-width:100%}
 #stage .sceneText{line-height:1.6}#stage .sceneText small{color:#d7be98}#stage .menu{overflow:auto}
@@ -50,7 +50,7 @@ html{scroll-snap-type:none}#track{height:820svh}#stage{position:sticky;top:0;hei
 
 .kin-board{
  position:relative;isolation:isolate;width:100%;
- height:clamp(480px,61svh,575px);border-block:1px solid var(--page-rule);
+ --kin-height:clamp(485px,59svh,555px);height:var(--kin-height);border-bottom:1px solid var(--page-rule);
  background:radial-gradient(ellipse at 25% 45%,#a64c2710,transparent 50%),
             radial-gradient(ellipse at 78% 47%,#3f726315,transparent 46%),var(--page-light);
 }
@@ -77,7 +77,7 @@ html{scroll-snap-type:none}#track{height:820svh}#stage{position:sticky;top:0;hei
 .kin-person:is(:hover,:focus-visible,[aria-pressed=true]){background:none;color:#29251e}
 .kin-person:focus-visible{outline:2px solid var(--blood);outline-offset:4px}
 .kin-portrait{
- display:block;position:relative;height:clamp(56px,8.5svh,79px);width:clamp(59px,9vw,105px);
+ display:block;position:relative;height:clamp(56px,calc(var(--kin-height) * .125),72px);width:clamp(59px,9vw,105px);
  overflow:hidden;border-radius:56% 56% 16% 16% / 70% 70% 25% 25%;
  background:#e6dac1;transition:background-color .18s;
 }
@@ -96,7 +96,7 @@ html{scroll-snap-type:none}#track{height:820svh}#stage{position:sticky;top:0;hei
 #kinNote{border:0;margin:0;padding:0;min-height:3.5em}
 .kin-credit{color:#6b5a44}
 @media(max-width:600px){
- .kin-board{height:485px}
+ .kin-board{--kin-height:485px}
  .kin-lane[data-tone="blood"]{left:21%;top:14%}
  .kin-lane[data-tone="succession"]{left:80%;top:14%}
  .kin-portrait{height:57px;width:57px}
@@ -107,7 +107,7 @@ html{scroll-snap-type:none}#track{height:820svh}#stage{position:sticky;top:0;hei
 
 
 .life-figure{margin:0}
-.life-window{overflow-x:auto;border-block:1px solid var(--page-rule);background:var(--page-light)}
+.life-window{overflow-x:auto;border-bottom:1px solid var(--page-rule);background:var(--page-light)}
 .life-window:focus-visible{outline:2px solid #873d2d;outline-offset:3px}
 .life-chart{display:block;width:100%;min-width:940px;height:auto;color:var(--page-ink)}
 .life-chart text{fill:currentColor;font-family:system-ui,sans-serif}
@@ -162,6 +162,16 @@ html{scroll-snap-type:none}#track{height:820svh}#stage{position:sticky;top:0;hei
 .road-days p{font-size:clamp(12px,1vw,14px);line-height:1.4;margin:.18rem 0;color:#524434}
 .road-references{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem 1.05rem;margin-block:.45rem 0;font-size:12px;color:#685843}
 .road-references .sources{font-size:inherit}
+@media(min-width:1120px){
+ .road-composition{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);align-items:start;gap:.75rem clamp(16px,2vw,30px)}
+ .road-map{width:100%}
+ .road-days{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+ .road-days li{border-top-width:1px;border-top-color:var(--page-rule);padding:.58rem .72rem}
+ .road-days li:nth-child(-n+2){border-top-width:3px;border-top-color:currentColor}
+ .road-days li:nth-child(odd){border-left:0}
+ .road-days p{font-size:clamp(12px,1vw,14px)}
+ .road-footer{grid-column:1/-1;margin-block:0}
+}
 @media(max-width:850px){
  .road-map{width:100%}
  .road-days{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -188,12 +198,12 @@ html{scroll-snap-type:none}#track{height:820svh}#stage{position:sticky;top:0;hei
 
 #after{--after-ink:var(--page-ink);--after-king:var(--page-green);--after-mother:var(--page-rust);--after-rule:var(--page-rule)}
 .after-return{
- display:grid;grid-template-columns:clamp(180px,25vw,310px) minmax(0,1fr);
+ display:grid;grid-template-columns:clamp(180px,21vw,256px) minmax(0,1fr);
  min-height:0;align-items:center;gap:clamp(14px,3vw,44px);
  padding:clamp(9px,1.15vw,16px);background:#e9dfcc;
 }
 .after-return img{display:block;width:100%;height:auto}
-.after-return h2{font-size:clamp(24px,3vw,43px);line-height:1.17;margin:0 0 .28em}
+.after-return h2{font-size:clamp(24px,2.8vw,38px);line-height:1.17;margin:0 0 .28em}
 .after-shared{display:flex;gap:.32em 1.3em;flex-wrap:wrap;margin:0;padding:0;list-style:none;font-size:clamp(14px,1.23vw,17px)}
 .after-shared li{display:flex;column-gap:.48em;flex-wrap:wrap;align-items:baseline}
 .after-shared b{color:#79422e;font-size:.88em;font-variant-numeric:tabular-nums}
@@ -533,16 +543,16 @@ const people = [
  { key:'hyegyeong', name:'혜경궁 홍씨', role:'정조의 생모', x:12, y:33, art:'layer-hyegyeong', crop:'bust', detail:'사도세자의 아내다. 1795년 아들 정조와 함께 사도세자의 묘인 현륭원을 찾았다.' },
  { key:'sado', name:'사도세자', role:'정조의 생부', x:32, y:33, art:'sado-study', detail:'영조의 둘째 아들이다. 1762년 임오화변으로 세상을 떠났다.' },
  { key:'hyojang', name:'효장세자', role:'정조의 양부', x:73, y:33, art:'hyojang-study', detail:'영조의 맏아들이다. 일찍 세상을 떠난 효장세자의 후사로 정조가 입적했다.' },
- { key:'jeongjo', name:'정조', role:'조선 제22대 왕', x:50, y:75, art:'enthroned-king', detail:'사도세자와 혜경궁 홍씨 사이에서 태어났다. 효장세자의 후사가 되었고, 1776년 영조의 뒤를 이어 왕위에 올랐다.' },
- { key:'court', name:'조정 신하', role:'의례와 실무를 담당', x:89, y:75, art:'ceremony-right', detail:'왕실 의례에 관한 논의에 참여했다. 을묘원행을 준비할 때는 정리소와 각 관청에서 행차에 필요한 실무를 맡았다.' }
+ { key:'jeongjo', name:'정조', role:'조선 제22대 왕', x:50, y:74, art:'enthroned-king', detail:'사도세자와 혜경궁 홍씨 사이에서 태어났다. 효장세자의 후사가 되었고, 1776년 영조의 뒤를 이어 왕위에 올랐다.' },
+ { key:'court', name:'조정 신하', role:'의례와 실무를 담당', x:89, y:74, art:'ceremony-right', detail:'왕실 의례에 관한 논의에 참여했다. 을묘원행을 준비할 때는 정리소와 각 관청에서 행차에 필요한 실무를 맡았다.' }
 ];
 const ties = [
- { people:['yeongjo','sado'], tone:'blood', path:'M50 22V27H32V33', label:'둘째 아들', x:36, y:27 },
- { people:['yeongjo','hyojang'], tone:'blood', path:'M50 22V27H73V33', label:'맏아들', x:65, y:27 },
+ { people:['yeongjo','sado'], tone:'blood', path:'M50 26V29H32V33', label:'둘째 아들', x:36, y:29 },
+ { people:['yeongjo','hyojang'], tone:'blood', path:'M50 26V29H73V33', label:'맏아들', x:65, y:29 },
  { people:['hyegyeong','sado'], tone:'blood', relation:'marriage', path:'M18.5 44H25.5', label:'부부', x:22, y:44 },
- { people:['hyegyeong','sado','jeongjo'], tone:'blood', path:'M12 55V60H32V55 M22 60V67H46V75', label:'친아들', x:34, y:67 },
- { people:['hyojang','jeongjo'], tone:'succession', path:'M73 55V67H54V75', label:'1764년 후사로 입적', x:65, y:67 },
- { people:['court','jeongjo'], tone:'court', path:'M58 85H82', label:'의례 논의', x:71, y:85 }
+ { people:['hyegyeong','sado','jeongjo'], tone:'blood', path:'M12 59V62H32V59 M22 62V68H48V74', label:'친아들', x:34, y:68 },
+ { people:['hyojang','jeongjo'], tone:'succession', path:'M73 59V68H52V74', label:'1764년 후사로 입적', x:65, y:68 },
+ { people:['court','jeongjo'], tone:'court', path:'M56 84H84', label:'의례 논의', x:71, y:84 }
 ];
 $('edges').innerHTML = ties.map(tie => '<path class="kin-edge" data-tone="'+tie.tone+'" data-relation="'+(tie.relation || '')+'" d="'+tie.path+'" vector-effect="non-scaling-stroke"/>').join('');
 $('kinLabels').innerHTML = ties.map(tie => '<span class="kin-link-label" data-tone="'+tie.tone+'" data-relation="'+(tie.relation || '')+'" style="--x:'+tie.x+'%;--y:'+tie.y+'%">'+tie.label+'</span>').join('');
