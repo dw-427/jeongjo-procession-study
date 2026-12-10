@@ -210,7 +210,7 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 .kin-family{min-width:0}
 .kin-board{background:var(--page-light)}
 .kin-context{border-top:2px solid var(--page-rust)}
-.kin-context-entry{padding:.8rem 0;border-bottom:1px solid var(--page-rule)}
+.kin-context-entry{padding:.65rem 0;border-bottom:1px solid var(--page-rule)}
 .kin-context-entry span{color:var(--page-rust);font-size:12px;font-weight:720}
 .kin-context-entry h2{font-size:clamp(20px,1.9vw,28px);line-height:1.28;margin:.2rem 0 .35rem}
 .kin-context-entry p{font-size:clamp(14px,1.1vw,16px);line-height:1.6;margin:0}
@@ -241,11 +241,13 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 
 .road-composition{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:.8rem clamp(16px,2vw,32px);align-items:start}
 .road-map{width:100%}
+.road-reading{display:flex;flex-wrap:wrap;gap:.4rem 1.05rem;list-style:none;margin:.65rem 0 0;padding:0;font-size:clamp(11px,1vw,14px)}
+.road-reading b{font-size:1.05em;padding-right:.25em}
 .road-records{--date-width:3.2rem;--track-width:clamp(100px,10vw,156px);min-width:0;border-top:2px solid var(--page-rule)}
 .road-table-head,.road-days li{display:grid;grid-template-columns:var(--date-width) var(--track-width) minmax(0,1fr);gap:clamp(7px,1vw,12px);align-items:center}
 .road-table-head{padding:.38rem .42rem;color:var(--page-muted);font-size:12px;font-weight:700}
 .road-columns{display:grid;grid-template-columns:repeat(6,1fr);text-align:center}
-.road-days{display:block;margin:0}
+.road-days{display:block;margin:0;padding:0;list-style:none}
 .road-days li{position:relative;border:0;border-top:1px solid var(--page-rule);padding:.46rem .42rem;min-height:3.6rem}
 .road-days .main-stop{background:#eadcc7}
 .road-days h2{font-size:clamp(15px,1.35vw,20px);margin:0 0 .13em}
@@ -327,15 +329,15 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
  <aside class="kin-context" aria-label="임오화변과 참배의 배경">
   <div class="kin-context-entry">
    <span>1749–1762년</span><h2>왕과 세자가 맞서다</h2>
-   <p>사도세자가 대리청정을 맡은 뒤 영조와의 갈등이 깊어졌다. 세자의 행실과 정무를 둘러싼 갈등에 조정의 권력 구도까지 얽혔다. 1762년 나경언의 고변이 발단이 되었고, 영조는 세자를 폐하고 뒤주에 가두라는 처분을 내렸다.</p>
+   <p>사도세자의 대리청정 이후, 행실과 정무를 둘러싼 부자의 갈등에 조정의 권력 구도까지 얽혔다. 1762년 나경언의 고변을 계기로 영조는 세자를 폐하고 뒤주에 가두라고 명했다.</p>
   </div>
   <div class="kin-context-entry">
    <span>1762–1776년</span><h2>생부와 왕통이 갈라지다</h2>
-   <p>영조는 정조를 먼저 죽은 효장세자의 후사로 삼았다. 왕세손은 왕위를 이을 수 있었지만, 생부를 기리는 일은 영조의 처분과 왕실의 계승 질서에 맞물려 있었다. 『정조실록』 행장은 1776년 영조가 명한 수은묘 참배를 첫 참배로 기록한다.</p>
+   <p>영조는 정조를 효장세자의 후사로 삼았다. 생부를 기리는 일은 영조의 처분과 왕실 계승 질서에 맞물렸다. 『정조실록』 행장은 1776년 영조가 명한 수은묘 참배를 첫 참배로 기록한다.</p>
   </div>
   <div class="kin-context-entry">
-   <span>1776–1795년</span><h2>아들의 참배와 어머니의 동행</h2>
-   <p>정조는 즉위 뒤 묘를 높이고 옮겼다. 정조에게는 국왕으로서 원행을 주관할 권한이 있었다. 혜경궁의 동행에는 별도의 왕실 의례와 수행 준비가 따랐다. 두 부모의 회갑에 해당하는 1795년, 정조는 어머니를 모시는 공식 원행을 마련했다.</p>
+   <span>1776–1795년</span><h2>왜 1795년에 함께 갔나</h2>
+   <p>국왕 정조는 원행을 주관할 수 있었다. 혜경궁을 모시려면 왕실 의례와 수행 준비가 따랐다. 부모의 회갑이 겹친 1795년, 정조는 어머니를 모시는 공식 원행을 마련했다.</p>
   </div>
   <div class="chapter-sources">
    <a class="sources" href="https://contents.history.go.kr/mobile/kc/view.do?code=kc_i303100">임오화변 · 우리역사넷</a>
@@ -361,6 +363,7 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 </div>
 <div id="road">
  <figure class="road-composition">
+  <div class="road-artwork">
   <div class="road-map">
    <img src="scenes/route/eulmyo-wide.jpg" width="1672" height="941" alt="왼쪽 창덕궁에서 한강 배다리를 건너 시흥을 지나 오른쪽 화성행궁과 현륭원까지 이어지는 노정도 원화">
    <svg viewBox="0 0 1250 703.125" role="img" aria-labelledby="roadMapTitle roadMapDesc">
@@ -383,6 +386,12 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
    </svg>
   </div>
   <ul class="road-key" aria-label="지도 속 장소 번호"><li><b>1</b> 창덕궁</li><li><b>2</b> 노량 배다리</li><li><b>3</b> 시흥행궁</li><li><b>4</b> 사근평</li><li><b>5</b> 화성행궁</li><li><b>6</b> 현륭원</li></ul>
+  <ul class="road-reading" aria-label="날짜별 이동선을 읽는 법">
+   <li class="route-out"><b>→</b> 9–10일 · 화성으로</li>
+   <li class="route-stay"><b>●</b> 11–14일 · 화성에 머묾</li>
+   <li class="route-in"><b>←</b> 15–16일 · 창덕궁으로</li>
+  </ul>
+  </div>
   <div class="road-records">
    <div class="road-table-head">
     <span>날짜</span>
