@@ -43,7 +43,7 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 #links a:is(:hover,:focus-visible) :is(.menu-index,.menu-arrow){color:inherit}
 #contents .replay{font:14px system-ui;margin-top:.9rem;justify-self:start;border-bottom:1px solid #9d8f7a;padding-bottom:.2rem}
 @media(max-width:600px){
- #contents #links{grid-auto-columns:minmax(125px,1fr);overflow-x:auto;scroll-snap-type:x proximity}
+ #contents #links{grid-auto-columns:minmax(102px,1fr);overflow-x:auto;scroll-snap-type:x proximity}
  #links a{scroll-snap-align:start}
 }
 #kin{--paper:var(--page-paper);--blood:var(--page-rust);--succession:var(--page-green);--court:var(--page-muted)}
@@ -82,7 +82,7 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
  background:#e6dac1;transition:background-color .18s;
 }
 .kin-portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.kin-portrait[data-crop="bust"] img{object-fit:cover;object-position:var(--crop,center top)}
+
 .kin-person b{
  display:block;padding:.15em .55em;background:#382d24;color:#fff7e7;
  font:600 clamp(13px,1.72vw,22px)/1.25 AppleMyungjo,"Songti SC",serif;
@@ -153,35 +153,16 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 .road-stop-disc{fill:#352517}
 .road-key{display:none}
 .road-days,.road-footer{width:100%}
-.road-days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));list-style:none;margin-block:.95rem 0;padding:0}
-.road-days li{padding:.45rem .6rem .55rem;border-top:3px solid currentColor;min-width:0}
-.road-days li+li{border-left:1px solid #ccbda5}
-.road-days .main-stop{background:#e9dcc5}
 .road-date{display:block;font-size:clamp(12px,1.1vw,16px);font-weight:750;line-height:1.2}
 .road-days h2{font:670 clamp(14px,1.32vw,19px)/1.24 AppleMyungjo,"Songti SC",serif;margin:.28rem 0;color:#30271d}
 .road-days p{font-size:clamp(12px,1vw,14px);line-height:1.4;margin:.18rem 0;color:#524434}
 .road-references{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem 1.05rem;margin-block:.45rem 0;font-size:12px;color:#685843}
 .road-references .sources{font-size:inherit}
-@media(min-width:1120px){
- .road-composition{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);align-items:start;gap:.75rem clamp(16px,2vw,30px)}
- .road-map{width:100%}
- .road-days{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
- .road-days li{border-top-width:1px;border-top-color:var(--page-rule);padding:.58rem .72rem}
- .road-days li:nth-child(-n+2){border-top-width:3px;border-top-color:currentColor}
- .road-days li:nth-child(odd){border-left:0}
- .road-days p{font-size:clamp(12px,1vw,14px)}
- .road-footer{grid-column:1/-1;margin-block:0}
-}
-@media(max-width:850px){
- .road-map{width:100%}
- .road-days{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
 @media(max-width:500px){
  .road-map svg .road-rail-caption,.road-map svg .road-stop-name{display:none}
  .road-stop-index{font-size:23px}
  .road-key{display:flex;flex-wrap:wrap;gap:.15rem .7rem;padding:.5rem 0 0;margin:0;list-style:none;color:#4e3928;font-size:12px}
  .road-key b{color:#783b2d}
- .road-days{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.7rem}
 }
 
 .life-legend{display:flex;flex-wrap:wrap;gap:.15em 1em;margin:0;padding:0;list-style:none;color:#544736;font-size:12px;line-height:1.5}
@@ -195,61 +176,6 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 .life-chart .place-band{fill:#dfd8bf;opacity:.45}
 .life-chart .turn-point{fill:var(--page-light);stroke:var(--page-rust);stroke-width:2.1}
 .life-chart .short-guide{stroke:#99755e;stroke-width:1;stroke-dasharray:3 4;opacity:.7}
-
-#after{--after-ink:var(--page-ink);--after-king:var(--page-green);--after-mother:var(--page-rust);--after-rule:var(--page-rule)}
-.after-return{
- display:grid;grid-template-columns:clamp(180px,21vw,256px) minmax(0,1fr);
- min-height:0;align-items:center;gap:clamp(14px,3vw,44px);
- padding:clamp(9px,1.15vw,16px);background:#e9dfcc;
-}
-.after-return img{display:block;width:100%;height:auto}
-.after-return h2{font-size:clamp(24px,2.8vw,38px);line-height:1.17;margin:0 0 .28em}
-.after-shared{display:flex;gap:.32em 1.3em;flex-wrap:wrap;margin:0;padding:0;list-style:none;font-size:clamp(14px,1.23vw,17px)}
-.after-shared li{display:flex;column-gap:.48em;flex-wrap:wrap;align-items:baseline}
-.after-shared b{color:#79422e;font-size:.88em;font-variant-numeric:tabular-nums}
-.after-figure{margin:clamp(14px,2vw,26px) 0 0;border-block:1px solid var(--after-rule)}
-.after-graphic{width:100%;height:auto;display:block;background:var(--page-light)}
-.after-graphic text{font:15px system-ui,sans-serif;fill:var(--after-ink)}
-.after-graphic .axis-year{font-size:14px;font-weight:650;fill:#67513b}
-.after-graphic .start-year{fill:var(--after-mother);font-weight:800}
-.after-graphic .lane-name{font:31px AppleMyungjo,"Songti SC",serif}
-.after-graphic .lane-total{font-size:17px;font-weight:750}
-.after-graphic .king-text{fill:var(--after-king)}
-.after-graphic .mother-text{fill:var(--after-mother)}
-.after-graphic .visit-number{font-size:13px;fill:var(--after-king);font-weight:650}
-.after-graphic .event-title{font:700 18px system-ui,sans-serif}
-.after-graphic .event-detail{font-size:14px;fill:#635340}
-.after-graphic .joint-axis{stroke:#b7a387}
-.after-graphic .guide{stroke:#d8c8ae;stroke-dasharray:2 4}
-.after-graphic .king-line{stroke:var(--after-king);fill:none;stroke-width:2.5}
-.after-graphic .mother-line{stroke:var(--after-mother);fill:none;stroke-width:2.5}
-.after-graphic .after-death{stroke-dasharray:4 5}
-.after-graphic .visit-dot{fill:var(--after-king);stroke:var(--page-light);stroke-width:1.6}
-.after-graphic .death-dot{fill:var(--page-light);stroke:var(--after-mother);stroke-width:2.4}
-.after-graphic .shared-dot{fill:var(--page-light);stroke:#856445;stroke-width:1.8}
-.after-graphic .burial-mark{fill:var(--after-mother);stroke:var(--page-light);stroke-width:1.2}
-.after-compact{display:none}
-.after-sources{display:flex;gap:.2em 1.2em;flex-wrap:wrap;margin:.6rem 0 0}
-.after-sources .sources{font-size:13px}
-@media(max-width:850px){
- .after-return{grid-template-columns:minmax(0,1fr);gap:.75rem}
- .after-return img{max-height:19svh;object-fit:contain;object-position:left center;width:auto;max-width:100%}
- .after-return h2{margin-bottom:.2em}
- .after-shared{display:grid;gap:.12em}
- .after-graphic{display:none}
- .after-compact{display:block}
- .after-compact section{min-height:0;padding:.7rem 0}
- .after-compact section+section{border-top:1px solid #cdbfa7}
- .after-compact h2{margin:0;color:var(--after-king);font-size:23px}
- .after-compact section+section h2{color:var(--after-mother)}
- .after-compact p{margin:.2rem 0;font-size:14px}
- .after-compact ol{margin:.4rem 0;padding:0;list-style:none}
- .after-visits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
- .after-visits li{background:#e2e7dc;color:var(--after-king);padding:.35rem .15rem;text-align:center;font-size:12px}
- .after-visits strong{display:block;font-size:13px}
- .after-milestones li{display:flex;gap:.6rem;margin:.16rem 0;font-size:14px}
- .after-milestones b{color:var(--after-mother);font-variant-numeric:tabular-nums}
-}
 
 :root{
  --page-paper:#f3eddf;--page-light:#f7efe1;--page-ink:#35291f;--page-muted:#625342;
@@ -279,6 +205,69 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 .chapter-footer{margin-top:clamp(15px,2.1svh,26px);padding-top:.55rem;border-top:1px solid var(--page-rule)}
 .chapter-footer .backlink{font-size:13px}
 @media(prefers-reduced-motion:reduce){#links a{transition:none}}
+
+.kin-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,355px);gap:clamp(16px,2.3vw,34px)}
+.kin-family{min-width:0}
+.kin-board{background:var(--page-light)}
+.kin-context{border-top:2px solid var(--page-rust)}
+.kin-context-entry{padding:.8rem 0;border-bottom:1px solid var(--page-rule)}
+.kin-context-entry span{color:var(--page-rust);font-size:12px;font-weight:720}
+.kin-context-entry h2{font-size:clamp(20px,1.9vw,28px);line-height:1.28;margin:.2rem 0 .35rem}
+.kin-context-entry p{font-size:clamp(14px,1.1vw,16px);line-height:1.6;margin:0}
+.chapter-sources{display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding-top:.7rem}
+.chapter-sources .sources{font-size:12px}
+.kin-portrait img{object-fit:contain;object-position:center bottom}
+.kin-edge[data-tone="crisis"]{stroke:var(--page-rust);stroke-dasharray:5 3}
+.kin-link-label[data-tone="crisis"]{color:var(--page-rust)}
+.kin-lane[data-tone="blood"]{left:19%}
+.kin-lane[data-tone="succession"]{left:83%}
+.kin-person{width:clamp(65px,15%,124px)}
+.kin-person b{font-size:clamp(12px,1.45vw,19px)}
+.kin-portrait{width:clamp(60px,7vw,101px);height:clamp(63px,calc(var(--kin-height) * .141),80px)}
+
+.life-chart .chronicle-axis{stroke:var(--page-rule);stroke-width:1.1}
+.life-chart .chronicle-dot{fill:var(--page-rust);stroke:var(--page-light);stroke-width:2}
+.life-chart .chronicle-stripe{fill:#eadecb}
+.life-chart .chronicle-king{fill:none;stroke:var(--page-rust);stroke-width:4.5;stroke-linejoin:round}
+.life-chart .chronicle-context{stroke:var(--page-rule);stroke-dasharray:3 4}
+.life-chart .chronicle-rank{font:24px var(--page-serif);fill:var(--page-rust)}
+.life-chart .chronicle-event{font-size:15px;font-weight:750}
+.life-chart .chronicle-visit{fill:var(--page-green)}
+.life-chart .chronicle-visit-line{fill:none;stroke:var(--page-green);stroke-width:2.1}
+.life-chart .chronicle-feature{font:28px var(--page-serif);fill:var(--page-rust)}
+.life-chart .chronicle-period{fill:#31585316}
+.life-chart .chronicle-guide{stroke:var(--page-rust);stroke-width:1;stroke-dasharray:3 4;opacity:.55}
+.life-chart .chronicle-bg{fill:#eee5d5}
+
+.road-composition{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:.8rem clamp(16px,2vw,32px);align-items:start}
+.road-map{width:100%}
+.road-records{--date-width:3.2rem;--track-width:clamp(100px,10vw,156px);min-width:0;border-top:2px solid var(--page-rule)}
+.road-table-head,.road-days li{display:grid;grid-template-columns:var(--date-width) var(--track-width) minmax(0,1fr);gap:clamp(7px,1vw,12px);align-items:center}
+.road-table-head{padding:.38rem .42rem;color:var(--page-muted);font-size:12px;font-weight:700}
+.road-columns{display:grid;grid-template-columns:repeat(6,1fr);text-align:center}
+.road-days{display:block;margin:0}
+.road-days li{position:relative;border:0;border-top:1px solid var(--page-rule);padding:.46rem .42rem;min-height:3.6rem}
+.road-days .main-stop{background:#eadcc7}
+.road-days h2{font-size:clamp(15px,1.35vw,20px);margin:0 0 .13em}
+.road-days p{font-size:clamp(12px,1vw,14px);line-height:1.34;margin:0}
+.road-mini{display:block;width:100%;overflow:visible;background:repeating-linear-gradient(90deg,transparent 0 calc(16.666% - 1px),#8e765426 calc(16.666% - 1px) 16.666%)}
+.road-mini path{fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.road-mini .road-mini-arrow,.road-mini circle{fill:currentColor}
+.road-mini .road-mini-arrow{stroke:none}
+.road-footer{grid-column:1/-1;margin-block:0}
+@media(max-width:1000px){
+ .kin-spread,.road-composition{display:block}
+ .kin-context,.road-records{margin-top:1rem}
+ .road-footer{margin-top:.65rem}
+}
+@media(max-width:530px){
+ .kin-portrait{height:60px;width:55px}
+ .kin-lane[data-tone="blood"]{left:20%}
+ .kin-lane[data-tone="succession"]{left:80%}
+ .road-records{--date-width:2.15rem;--track-width:99px}
+ .road-days li,.road-table-head{padding-inline:.18rem}
+ .road-days li{min-height:3.85rem}
+}
 </style><main id="intro">
 <div id="track"><div id="stage"><section class="intro"><div><blockquote class="quote quote-tremor"><span>흔들지 마라,</span><span>어지러워 못 견디겠다.</span></blockquote><cite>사도세자의 유언</cite></div><a class="cue" href="#imoh">↓ 스크롤하여 계속</a></section>
 <section class="intro" id="imoh"><img class="back" src="scenes/journey-v2/intro-centered-courtyard.webp" alt=""><img style="width:76%;top:25%" src="scenes/journey-v2/intro-imo-brush.png" alt="임오화변"><img id="intro-chest" style="width:22%;top:45%" src="scenes/journey-v2/intro-dwiju.webp" alt="뒤주">  <canvas id="intro-rain" aria-hidden="true"></canvas>
@@ -303,7 +292,7 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 <section class="menu" id="contents" aria-labelledby="contents-heading">
  <div class="publication-width" id="contents-body">
   <div class="ey">1795　/　을묘원행</div>
-  <h1 id="contents-heading" tabindex="-1">한 행차, 네 갈래의 기록</h1>
+  <h1 id="contents-heading" tabindex="-1">한 행차, 세 갈래의 기록</h1>
   <nav id="links" aria-label="을묘원행 목차"></nav>
   <a class="replay" href="#opening">↺ 인트로 다시 보기</a>
  </div>
@@ -321,6 +310,8 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
    </div>
   </header>
 <div id="kin">
+ <div class="kin-spread">
+ <div class="kin-family">
  <div class="kin-board" role="group" aria-label="정조의 가족과 왕위 계승 관계도">
   <svg viewBox="0 0 100 100" preserveAspectRatio="none" id="edges" aria-hidden="true"></svg>
   <p class="kin-lane" data-tone="blood" style="--x:21%;--y:25%">정조가 태어난 가족</p>
@@ -330,15 +321,36 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
  </div>
  <div class="kin-detail">
   <p class="note" id="kinNote" aria-live="polite"></p>
-  <small class="kin-credit">인물 그림은 설명을 위한 재구성입니다. · <a class="sources" href="https://sillok.history.go.kr/popup/haejae.do?id=wva">『정조실록』 해제</a></small>
+  <small class="kin-credit">인물화는 삽화로 재구성했습니다. 인물을 선택하면 연결된 관계가 강조됩니다.</small>
+ </div>
+ </div>
+ <aside class="kin-context" aria-label="임오화변과 참배의 배경">
+  <div class="kin-context-entry">
+   <span>1749–1762년</span><h2>왕과 세자가 맞서다</h2>
+   <p>사도세자가 대리청정을 맡은 뒤 영조와의 갈등이 깊어졌다. 세자의 행실과 정무를 둘러싼 갈등에 조정의 권력 구도까지 얽혔다. 1762년 나경언의 고변이 발단이 되었고, 영조는 세자를 폐하고 뒤주에 가두라는 처분을 내렸다.</p>
+  </div>
+  <div class="kin-context-entry">
+   <span>1762–1776년</span><h2>생부와 왕통이 갈라지다</h2>
+   <p>영조는 정조를 먼저 죽은 효장세자의 후사로 삼았다. 왕세손은 왕위를 이을 수 있었지만, 생부를 기리는 일은 영조의 처분과 왕실의 계승 질서에 맞물려 있었다. 『정조실록』 행장은 1776년 영조가 명한 수은묘 참배를 첫 참배로 기록한다.</p>
+  </div>
+  <div class="kin-context-entry">
+   <span>1776–1795년</span><h2>아들의 참배와 어머니의 동행</h2>
+   <p>정조는 즉위 뒤 묘를 높이고 옮겼다. 정조에게는 국왕으로서 원행을 주관할 권한이 있었다. 혜경궁의 동행에는 별도의 왕실 의례와 수행 준비가 따랐다. 두 부모의 회갑에 해당하는 1795년, 정조는 어머니를 모시는 공식 원행을 마련했다.</p>
+  </div>
+  <div class="chapter-sources">
+   <a class="sources" href="https://contents.history.go.kr/mobile/kc/view.do?code=kc_i303100">임오화변 · 우리역사넷</a>
+   <a class="sources" href="https://sillok.history.go.kr/id/wva_200008">『정조실록』 정조 대왕 행장</a>
+   <a class="sources" href="https://dl.nanet.go.kr/detail/MONO12021000003193">『원행을묘정리의궤』</a>
+  </div>
+ </aside>
  </div>
 </div>
 <div id="life">
  <figure class="life-figure">
   <div class="life-window" tabindex="0" role="region" aria-label="정조의 생애와 참배 기록 그래프">
-   <svg class="life-chart" id="lifeChart" viewBox="0 0 1290 465" role="img" aria-labelledby="lifeChartTitle lifeChartDesc"></svg>
+   <svg class="life-chart" id="lifeChart" viewBox="0 0 1240 400" role="img" aria-labelledby="lifeChartTitle lifeChartDesc"></svg>
   </div>
-  <figcaption class="life-caption">계단 높이는 왕실의 지위와 정무를 맡은 단계다. 현륭원은 점 하나가 원행 한 차례를 뜻하며, 첫 원행은 묘를 옮긴 행차다. 영우원 원행은 기간 합계로 표시했다.</figcaption>
+  <figcaption class="life-caption">위 선의 높이는 지위와 정무를 맡은 단계를 나타낸다. 아래 점 하나는 현륭원 원행 한 차례이며, 첫 행차는 묘를 옮긴 천봉이다.</figcaption>
  </figure>
  <div class="life-sources">
   <a class="sources" href="https://sillok.history.go.kr/id/wva_200008">『정조실록』 정조 대왕 행장</a>
@@ -371,58 +383,29 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
    </svg>
   </div>
   <ul class="road-key" aria-label="지도 속 장소 번호"><li><b>1</b> 창덕궁</li><li><b>2</b> 노량 배다리</li><li><b>3</b> 시흥행궁</li><li><b>4</b> 사근평</li><li><b>5</b> 화성행궁</li><li><b>6</b> 현륭원</li></ul>
-  <ol class="road-days" aria-label="1795년 윤2월 9일부터 16일까지의 일정">
-   <li class="route-out"><span class="road-date">9일</span><h2>출궁과 도강</h2><p><b>① 창덕궁 → ② 노량 → ③ 시흥</b><br>배다리로 한강을 건너 시흥행궁에 묵다.</p></li>
-   <li class="route-out"><span class="road-date">10일</span><h2>화성에 닿다</h2><p><b>③ 시흥 → ④ 사근평 → ⑤ 화성</b><br>사근평에서 점심을 들고 화성행궁에 도착하다.</p></li>
-   <li class="route-stay"><span class="road-date">11일</span><h2>과거와 시상</h2><p><b>⑤ 우화관·낙남헌</b><br>문과·무과 별시를 열고 합격자를 발표하다.</p></li>
-   <li class="route-stay main-stop"><span class="road-date">12일</span><h2>모자가 함께 참배</h2><p><b>⑤ 화성 ↔ ⑥ 현륭원</b><br>현륭원 참배 후 서장대에서 군사훈련을 살피다.</p></li>
-   <li class="route-stay"><span class="road-date">13일</span><h2>회갑 진찬</h2><p><b>⑤ 봉수당</b><br>혜경궁 홍씨의 회갑을 기리는 잔치를 열다.</p></li>
-   <li class="route-stay"><span class="road-date">14일</span><h2>백성과 나눈 잔치</h2><p><b>⑤ 신풍루·낙남헌·득중정</b><br>쌀을 나누고 양로연을 열다. 활쏘기와 매화포도 선보이다.</p></li>
-   <li class="route-in"><span class="road-date">15일</span><h2>귀경 첫날</h2><p><b>⑤ 화성 → ④ 사근평 → ③ 시흥</b><br>사근평에서 점심을 들고 안양교를 지나 시흥에 묵다.</p></li>
-   <li class="route-in"><span class="road-date">16일</span><h2>창덕궁 환궁</h2><p><b>③ 시흥 → ② 노량 → ① 창덕궁</b><br>노량에서 점심을 들고 배다리를 건너 환궁하다.</p></li>
-  </ol>
+  <div class="road-records">
+   <div class="road-table-head">
+    <span>날짜</span>
+    <div class="road-columns" aria-label="지도 속 주요 경유지 1부터 6까지"><span>①</span><span>②</span><span>③</span><span>④</span><span>⑤</span><span>⑥</span></div>
+    <span>장소와 사건</span>
+   </div>
+   <ol class="road-days" aria-label="1795년 윤2월 9일부터 16일까지의 일정">
+    <li class="route-out"><span class="road-date">9일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="창덕궁 → 노량 배다리 → 시흥행궁"><path d="M8 18H56"/><path class="road-mini-arrow" d="M38.0 18L32.0 14v8z"/><circle cx="8" cy="18" r="2.5"/><circle cx="32" cy="18" r="2.5"/><circle cx="56" cy="18" r="4.6"/></svg><div><h2>출궁과 도강</h2><p>노량 배다리로 한강을 건너 시흥행궁에 묵다.</p></div></li>
+    <li class="route-out"><span class="road-date">10일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="시흥행궁 → 사근평 → 화성행궁"><path d="M56 18H104"/><path class="road-mini-arrow" d="M86.0 18L80.0 14v8z"/><circle cx="56" cy="18" r="2.5"/><circle cx="80" cy="18" r="2.5"/><circle cx="104" cy="18" r="4.6"/></svg><div><h2>화성행궁 도착</h2><p>사근평에서 점심을 들고 저녁에 화성에 닿다.</p></div></li>
+    <li class="route-stay"><span class="road-date">11일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="화성행궁에서 머무름"><circle cx="104" cy="18" r="4.6"/></svg><div><h2>과거와 시상</h2><p>우화관·낙남헌에서 문무과 별시와 시상을 하다.</p></div></li>
+    <li class="route-stay main-stop"><span class="road-date">12일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="화성행궁 → 현륭원 → 화성행궁"><path d="M104 20Q116.0 2 128 13Q116.0 30 104 20"/><path class="road-mini-arrow" d="M128 13l-6 -5 -2 4z"/><circle cx="104" cy="20" r="2.5"/><circle cx="128" cy="13" r="2.5"/></svg><div><h2>모자가 함께 참배</h2><p>현륭원 참배 후 서장대에서 주야 군사훈련을 살피다.</p></div></li>
+    <li class="route-stay"><span class="road-date">13일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="화성행궁에서 머무름"><circle cx="104" cy="18" r="4.6"/></svg><div><h2>회갑 진찬</h2><p>봉수당에서 혜경궁의 회갑 잔치를 열다.</p></div></li>
+    <li class="route-stay"><span class="road-date">14일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="화성행궁에서 머무름"><circle cx="104" cy="18" r="4.6"/></svg><div><h2>사미·양로연·활쏘기</h2><p>쌀을 나누고 양로연을 연 뒤, 득중정에서 활쏘기와 매화포를 선보이다.</p></div></li>
+    <li class="route-in"><span class="road-date">15일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="화성행궁 → 사근평 → 시흥행궁"><path d="M104 18H56"/><path class="road-mini-arrow" d="M74.0 18L80.0 14v8z"/><circle cx="104" cy="18" r="2.5"/><circle cx="80" cy="18" r="2.5"/><circle cx="56" cy="18" r="4.6"/></svg><div><h2>귀경 첫날</h2><p>사근평과 안양교를 지나 시흥행궁에 묵다.</p></div></li>
+    <li class="route-in"><span class="road-date">16일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="시흥행궁 → 노량 배다리 → 창덕궁"><path d="M56 18H8"/><path class="road-mini-arrow" d="M26.0 18L32.0 14v8z"/><circle cx="56" cy="18" r="2.5"/><circle cx="32" cy="18" r="2.5"/><circle cx="8" cy="18" r="4.6"/></svg><div><h2>창덕궁 환궁</h2><p>노량에서 점심을 들고 배다리를 건너 환궁하다.</p></div></li>
+   </ol>
+  </div>
   <figcaption class="road-footer road-references">
-   <span>선은 주요 경유지의 순서를 나타낸다.</span>
+   <span>지도와 일정의 번호가 같은 장소를 가리킨다. 경유지 간 거리는 실제 비례를 따르지 않는다.</span>
    <a class="sources" href="https://jsg.aks.ac.kr/dir/view?dataId=JSG_K2-2897">『원행을묘정리의궤』</a>
    <a class="sources" href="https://www.suwon.go.kr/common-upload/visitsuwon/2016visit_down.pdf#page=67">수원화성박물관 8일 일정</a>
   </figcaption>
  </figure>
-</div>
-<div id="after">
- <div class="after-return">
-  <img src="scenes/journey-v2/01-return-v23.webp" alt="창덕궁으로 돌아오는 행렬을 재구성한 원화">
-  <div>
-   <h2>1795년, 화성에서 다시 창덕궁으로</h2>
-   <ul class="after-shared">
-    <li><b>윤2월 12일</b> 현륭원에서 함께 참배</li>
-    <li><b>윤2월 16일</b> 창덕궁으로 환궁</li>
-   </ul>
-  </div>
- </div>
- <figure class="after-figure" aria-label="1795년 환궁에서 1816년 합장까지">
-  <svg class="after-graphic" viewBox="0 0 1230 335" id="afterChart" role="img" aria-labelledby="afterChartTitle afterChartDesc"></svg>
-  <div class="after-compact">
-   <section aria-label="정조의 현륭원 원행">
-    <h2>정조 · 여섯 차례 더 원행</h2>
-    <ol class="after-visits" id="afterVisits"></ol>
-    <p><b>1800년</b> 세상을 떠나 현륭원 동쪽에 건릉을 조성했다.</p>
-   </section>
-   <section aria-label="혜경궁 홍씨의 참배와 합장">
-    <h2>혜경궁 홍씨 · 생전의 유일한 참배</h2>
-    <ol class="after-milestones">
-     <li><b>1795년</b> 을묘원행에서 남편의 묘를 참배했다.</li>
-     <li><b>1815년</b> 창경궁에서 세상을 떠났다.</li>
-     <li><b>1816년</b> 현륭원에 사도세자와 합장되었다. 오늘날의 융릉이다.</li>
-    </ol>
-   </section>
-  </div>
- </figure>
- <div class="after-sources">
-  <a class="sources" href="https://sillok.history.go.kr/id/kva_11902112_001">『정조실록』 모자 참배</a>
-  <a class="sources" href="https://dl.nanet.go.kr/search/searchInnerDetail.do?controlNo=MONO1201532570">현륭원 원행 일람</a>
-  <a class="sources" href="https://kostma.aks.ac.kr/inspection/insDirView.aspx?dataUCI=G001%2BKYUC%2BKSM-WA.1660.1111-20090701.GK13617_00">『혜빈현륭원원소도감의궤』</a>
-  <a class="sources" href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_r300767">융릉·건릉</a>
- </div>
 </div>
   <footer class="chapter-footer"><a class="backlink" href="#contents">← 목차로 돌아가기</a></footer>
  </div>
@@ -430,10 +413,9 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 <script>
 const $ = id => document.getElementById(id);
 const chapters = {
- kin: { title:'두 갈래의 가족, 하나의 왕위', summary:'정조는 사도세자와 혜경궁 홍씨의 아들로 태어나, 효장세자의 후사로 왕위를 이었다.' },
+ kin: { title:'두 갈래의 가족, 하나의 왕위', summary:'임오화변은 왜 일어났고, 그 뒤 모자가 함께 묘소에 가기까지 왜 33년이 걸렸을까.' },
  life: { title:'아버지에게 이르는 권한', summary:'1752–1800 · 정조의 생애와 사도세자 묘를 찾은 시간' },
- road: { title:'여드레의 길을 펼치다', summary:'1795년 윤2월 9–16일 · 창덕궁에서 화성으로, 다시 창덕궁으로' },
- after: { title:'환궁 뒤에 남은 길', summary:'1795–1816 · 정조와 혜경궁 홍씨의 시간' }
+ road: { title:'여드레의 길을 펼치다', summary:'1795년 윤2월 9–16일 · 창덕궁에서 화성으로, 다시 창덕궁으로' }
 };
 const chapterIds = Object.keys(chapters);
 $('links').innerHTML = chapterIds.map((id,index) => `
@@ -461,7 +443,11 @@ function animateEntrance(element) {
 }
 
 function navigate({focus=false}={}) {
- const route = location.hash.slice(1) || 'opening';
+ let route=location.hash.slice(1)||'opening';
+ if (route==='after') {
+  history.replaceState(null,'','#contents');
+  route='contents';
+ }
  const index = chapterIds.indexOf(route);
  const previous = activeRoute;
  activeRoute = route;
@@ -539,20 +525,20 @@ document.addEventListener('keydown',event => {
 });
 
 const people = [
- { key:'yeongjo', name:'영조', role:'정조의 할아버지', x:50, y:1, art:'yeongjo-rear-thread-tone', crop:'bust', detail:'사도세자와 효장세자의 아버지다. 사도세자가 세상을 떠난 뒤, 왕세손 정조가 효장세자의 뒤를 잇게 했다.' },
- { key:'hyegyeong', name:'혜경궁 홍씨', role:'정조의 생모', x:12, y:33, art:'layer-hyegyeong', crop:'bust', detail:'사도세자의 아내다. 1795년 아들 정조와 함께 사도세자의 묘인 현륭원을 찾았다.' },
- { key:'sado', name:'사도세자', role:'정조의 생부', x:32, y:33, art:'sado-study', detail:'영조의 둘째 아들이다. 1762년 임오화변으로 세상을 떠났다.' },
- { key:'hyojang', name:'효장세자', role:'정조의 양부', x:73, y:33, art:'hyojang-study', detail:'영조의 맏아들이다. 일찍 세상을 떠난 효장세자의 후사로 정조가 입적했다.' },
- { key:'jeongjo', name:'정조', role:'조선 제22대 왕', x:50, y:74, art:'enthroned-king', detail:'사도세자와 혜경궁 홍씨 사이에서 태어났다. 효장세자의 후사가 되었고, 1776년 영조의 뒤를 이어 왕위에 올랐다.' },
- { key:'court', name:'조정 신하', role:'의례와 실무를 담당', x:89, y:74, art:'ceremony-right', detail:'왕실 의례에 관한 논의에 참여했다. 을묘원행을 준비할 때는 정리소와 각 관청에서 행차에 필요한 실무를 맡았다.' }
+ { key:'yeongjo', name:'영조', role:'정조의 할아버지', x:50, y:1, detail:'사도세자에게 대리청정을 맡겼으나 갈등이 깊어지자 세자를 폐했다. 이후 정조에게 효장세자의 뒤를 잇게 했다.' },
+ { key:'hyegyeong', name:'혜경궁 홍씨', role:'정조의 생모', x:12, y:33, detail:'사도세자의 아내다. 정조는 먼저 묘를 찾아가기 시작했고, 혜경궁은 1795년 왕이 마련한 공식 원행에서 아들과 함께 남편의 묘를 찾았다.' },
+ { key:'sado', name:'사도세자', role:'정조의 생부', x:32, y:33, detail:'영조의 둘째 아들이다. 왕과 대리청정 중인 세자 사이의 갈등이 깊어졌고, 1762년 영조의 처분으로 세상을 떠났다.' },
+ { key:'hyojang', name:'효장세자', role:'정조의 양부', x:73, y:33, detail:'영조의 맏아들이다. 일찍 세상을 떠난 효장세자의 후사로 정조가 입적했다.' },
+ { key:'jeongjo', name:'정조', role:'조선 제22대 왕', x:50, y:74, detail:'사도세자와 혜경궁 홍씨 사이에서 태어났다. 효장세자의 후사가 되었고, 1776년 영조의 뒤를 이어 왕위에 올랐다.' },
+ { key:'court', name:'조정 신하', role:'의례와 실무를 담당', x:89, y:74, detail:'왕실 의례에 관한 논의에 참여했다. 을묘원행을 준비할 때는 정리소와 각 관청에서 행차에 필요한 실무를 맡았다.' }
 ];
 const ties = [
- { people:['yeongjo','sado'], tone:'blood', path:'M50 26V29H32V33', label:'둘째 아들', x:36, y:29 },
- { people:['yeongjo','hyojang'], tone:'blood', path:'M50 26V29H73V33', label:'맏아들', x:65, y:29 },
+ { people:['yeongjo','sado'], tone:'crisis', path:'M50 26V29H32V33', label:'1762년 영조의 처분', x:40, y:29 },
+ { people:['yeongjo','hyojang'], tone:'blood', path:'M50 26V29H73V33', label:'영조의 맏아들', x:66, y:29 },
  { people:['hyegyeong','sado'], tone:'blood', relation:'marriage', path:'M18.5 44H25.5', label:'부부', x:22, y:44 },
  { people:['hyegyeong','sado','jeongjo'], tone:'blood', path:'M12 59V62H32V59 M22 62V68H48V74', label:'친아들', x:34, y:68 },
  { people:['hyojang','jeongjo'], tone:'succession', path:'M73 59V68H52V74', label:'1764년 후사로 입적', x:65, y:68 },
- { people:['court','jeongjo'], tone:'court', path:'M56 84H84', label:'의례 논의', x:71, y:84 }
+ { people:['court','jeongjo'], tone:'court', path:'M56 84H84', label:'왕실 의례 논의', x:71, y:84 }
 ];
 $('edges').innerHTML = ties.map(tie => '<path class="kin-edge" data-tone="'+tie.tone+'" data-relation="'+(tie.relation || '')+'" d="'+tie.path+'" vector-effect="non-scaling-stroke"/>').join('');
 $('kinLabels').innerHTML = ties.map(tie => '<span class="kin-link-label" data-tone="'+tie.tone+'" data-relation="'+(tie.relation || '')+'" style="--x:'+tie.x+'%;--y:'+tie.y+'%">'+tie.label+'</span>').join('');
@@ -562,7 +548,7 @@ for (const entry of people) {
  button.className = 'kin-person';
  button.dataset.key = entry.key;
  button.style.cssText = '--x:'+entry.x+'%;--y:'+entry.y+'%';
- button.innerHTML = '<span class="kin-portrait" data-crop="'+(entry.crop || 'none')+'"><img src="scenes/title-storyboard/'+entry.art+'.webp" alt=""></span><b>'+entry.name+'</b><small>'+entry.role+'</small>';
+ button.innerHTML = '<span class="kin-portrait"><img src="scenes/review-portraits/'+entry.key+'.webp" alt=""></span><b>'+entry.name+'</b><small>'+entry.role+'</small>';
  button.addEventListener('click', () => selectPerson(entry));
  $('people').append(button);
 }
@@ -577,158 +563,73 @@ function selectPerson(entry) {
  });
  $('kinNote').textContent = entry.name+' · '+entry.detail;
 }
-selectPerson(people.find(entry => entry.key === 'jeongjo'));
-const lifeStart = 1752;
-const lifeEnd = 1800;
-const lifeYear = year => 126 + (year - lifeStart) * 23.25;
-const lifeLevels = [
- { label:'왕손', year:1752, y:244 },
- { label:'왕세손', year:1759, y:173 },
- { label:'대리청정', year:1775, y:112 },
- { label:'국왕', year:1776, y:58 }
-];
-// Label positions are offset from their dated marks so nearby events remain legible.
-const lifeAnnotations = [
- { year:1752, y:244, x:137, textY:268, lines:['창경궁에서 탄생'] },
- { year:1759, y:173, x:299, textY:209, lines:['왕세손 책봉'] },
- { year:1762, y:173, x:359, textY:112, lines:['임오화변','아버지 사도세자 사망'], anchor:'middle' },
- { year:1764, y:173, x:415, textY:221, lines:['효장세자의','후사로 입적'] },
- { year:1775, y:112, x:639, textY:102, lines:['대리청정 시작'], anchor:'end' },
- { year:1776, y:58, x:704, textY:92, lines:['즉위','수은묘를 영우원으로 격상'] },
- { year:1789, y:58, x:974, textY:170, lines:['묘를 수원 화산으로 이장','현륭원 조성'], anchor:'end' },
- { year:1794, y:58, x:1087, textY:224, lines:['정리소 설치','을묘원행 준비'], anchor:'end' },
- { year:1795, y:58, x:1142, textY:112, lines:['을묘원행','제7차 현륭원 원행','혜경궁과 함께 참배'], highlight:true },
- { year:1800, y:58, x:1242, textY:23, lines:['정조 사망'], anchor:'end' }
-];
-// The first trip in the register was the relocation of the tomb.
-// The January and August 1797 trips share a year and use stacked marks.
-const hyullyungwonJourneys = [
- { year:1789, type:'relocation' }, { year:1790 }, { year:1791 },
- { year:1792 }, { year:1793 }, { year:1794 }, { year:1795, type:'eulmyo' },
- { year:1796 }, { year:1797 }, { year:1797, type:'second' },
- { year:1798 }, { year:1799 }, { year:1800 }
-];
-const axesYears = [1752,1760,1770,1776,1780,1789,1795,1800];
-const endX = lifeYear(lifeEnd);
-const eulmyoX = lifeYear(1795);
+selectPerson(people.find(entry => entry.key === 'sado'));
+const lifeYear = year => 95 + (year - 1752) * 22.35;
+const startX = lifeYear(1752);
+const endX = lifeYear(1800);
+const crisisX = lifeYear(1762);
 const firstVisitX = lifeYear(1776);
 const relocationX = lifeYear(1789);
-const stepPath = lifeLevels.reduce((path, level, index) => index
- ? path+' H'+lifeYear(level.year)+' V'+level.y
- : 'M'+lifeYear(level.year)+' '+level.y, '')+' H'+endX;
+const eulmyoX = lifeYear(1795);
+const lifeTicks = [1752,1759,1762,1764,1776,1789,1795,1800];
+// Include the 1789 relocation as the first journey and stack the two 1797 trips.
+const visits = [1789,1790,1791,1792,1793,1794,1795,1796,1797,1797,1798,1799,1800];
+const royalPath = [
+ [1752,222],[1759,222],[1759,170],[1775,170],
+ [1775,128],[1776,128],[1776,91],[1800,91]
+].map(([year,y],i)=>(i?'L':'M')+lifeYear(year)+' '+y).join(' ');
 
-function lifeLabel(event) {
- const {year,y,x,textY,lines,anchor='start',highlight} = event;
- const markX = lifeYear(year);
- const lineY = textY + (textY > y ? -10 : 26 + (lines.length - 1) * 18);
- const lineX = anchor === 'middle' ? x : x + (anchor === 'end' ? 6 : -6);
- const lead = highlight ? '' : '<path class="leader" d="M'+markX+' '+y+'V'+lineY+'H'+lineX+'"/>';
- return lead+'<circle class="event" cx="'+markX+'" cy="'+y+'" r="'+(highlight?6.5:4.5)+'"/>'
-  +'<text x="'+x+'" y="'+textY+'" text-anchor="'+anchor+'"><tspan class="year">'+year+'</tspan>'
-  +lines.map((line,i)=>'<tspan class="'+(highlight&&i===0?'emphasis':'labels')+'" x="'+x+'" dy="'+(i===0?19:18)+'">'+line+'</tspan>').join('')+'</text>';
-}
-
-function journeyMark(journey) {
- const x = lifeYear(journey.year);
- if (journey.type === 'relocation') {
-  return '<path class="phase-line" d="M'+x+' 401l6 6 -6 6 -6 -6Z"/>';
- }
- if (journey.type === 'eulmyo') {
-  return '<circle cx="'+x+'" cy="407" r="8.5" fill="none" stroke="#863c2a" stroke-width="1.5"/>'
-   +'<circle class="accent" cx="'+x+'" cy="407" r="5"/>';
- }
- return '<circle class="visit" cx="'+x+'" cy="'+(journey.type==='second'?393:407)+'" r="4.8"/>';
+function lifeVisit(year,index) {
+ const x=lifeYear(year);
+ if (index===0) return `<path class="chronicle-visit-line" d="M${x} 328l6 6 -6 6 -6 -6Z"/>`;
+ if(year===1795) return `<circle cx="${x}" cy="334" r="9" fill="none" stroke="#803b2e" stroke-width="2"/><circle class="chronicle-visit" cx="${x}" cy="334" r="4.5"/>`;
+ const y=year===visits[index-1]?321:334;
+ return `<circle class="chronicle-visit" cx="${x}" cy="${y}" r="4.5"/>`;
 }
 
 $('lifeChart').innerHTML = `
- <title id="lifeChartTitle">1752–1800 정조의 생애와 사도세자 묘 참배</title>
- <desc id="lifeChartDesc">1752년 탄생, 1759년 왕세손 책봉, 1762년 사도세자 사망, 1764년 효장세자에게 입적, 1775년 대리청정, 1776년 왕세손으로 첫 참배하고 같은 해 즉위. 즉위 뒤 이장 전까지 영우원 원행 10회. 1789년 현륭원 천봉 원행부터 1800년 마지막 원행까지 13차례. 1795년 제7차 원행에서 어머니 혜경궁과 함께 참배했고 1797년에는 두 차례 갔다. 1800년 사망.</desc>
- <rect x="${eulmyoX-9}" y="7" width="18" height="447" fill="#9a473a" opacity=".09"/>
- <text class="section-label" x="18" y="26">지위와 역할</text>
- <rect class="place-band" x="0" y="333" width="1290" height="122"/>
- <path class="highlight-line" d="M${eulmyoX} 7V454"/>
- <path class="short-guide" d="M${firstVisitX} 124V294 M${relocationX} 184V294"/>
- ${lifeLevels.map(level=>`<path class="grid" d="M126 ${level.y}H${endX}"/><text class="status-label" x="18" y="${level.y+5}">${level.label}</text>`).join('')}
- <path class="step" d="${stepPath}"/>
- ${lifeLevels.slice(1).map(level=>`<circle class="turn-point" cx="${lifeYear(level.year)}" cy="${level.y}" r="5.4"/>`).join('')}
- <path class="time-bracket" fill="none" d="M${lifeYear(1762)} 257v9H${eulmyoX}v-9"/>
- <text class="time-span" x="${(lifeYear(1762)+eulmyoX)/2}" y="256" text-anchor="middle">사도세자의 사망에서 모자의 첫 동행 참배까지 · 33년</text>
- ${lifeAnnotations.map(lifeLabel).join('')}
- <path class="axis" d="M126 294H${endX}"/>
- ${axesYears.map(year=>`<path class="axis" d="M${lifeYear(year)} 294v7"/><text class="${year===1795?'year':'dim'}" x="${lifeYear(year)}" y="320" text-anchor="middle">${year}</text>`).join('')}
- <text class="section-label" x="18" y="371">참배·원행</text>
- <text class="dim" x="18" y="393">사도세자 묘</text>
- <path class="leader" d="M${firstVisitX} 323V407 M${relocationX} 323V407"/>
- <text class="year" x="${firstVisitX-14}" y="356" text-anchor="end">1776년 2월 · 즉위 전</text>
- <text class="labels" x="${firstVisitX-14}" y="378" text-anchor="end">수은묘 첫 참배</text>
- <circle class="phase" cx="${firstVisitX}" cy="373" r="5"/>
- <text class="dim" x="${firstVisitX-14}" y="413" text-anchor="end">8월 · 국왕으로 영우원 참배</text>
- <rect x="${firstVisitX}" y="393" width="${relocationX-firstVisitX-9}" height="28" rx="3" fill="#315853" opacity=".14"/>
- <text class="phase labels" x="${(firstVisitX+relocationX-9)/2}" y="413" text-anchor="middle">영우원 원행 10회</text>
- <text class="dim" x="${(firstVisitX+relocationX-9)/2}" y="441" text-anchor="middle">배봉산 · 즉위 후부터 이장 전까지</text>
- <text class="phase labels" x="${relocationX}" y="362">현륭원 원행 13회</text>
- <text class="dim" x="${relocationX}" y="381">수원 화산 · 이장 행차 포함</text>
- <path class="phase-line" d="M${relocationX} 407H${endX}" opacity=".55"/>
- ${hyullyungwonJourneys.map(journeyMark).join('')}
- ${[...new Set(hyullyungwonJourneys.map(journey=>journey.year))].map(year=>`<text class="${year===1795?'year':'visit-year'}" x="${lifeYear(year)}" y="441" text-anchor="middle">’${String(year).slice(2)}</text>`).join('')}
-`;
+ <title id="lifeChartTitle">정조의 생애와 아버지의 묘를 찾아간 기록</title>
+ <desc id="lifeChartDesc">1752년 태어나 1759년 왕세손이 되었다. 1762년 임오화변으로 아버지를 잃고 1764년 효장세자의 후사로 입적했다. 1775년 대리청정, 1776년 2월 첫 참배, 같은 해 3월 즉위. 이후 이장 전까지 영우원 원행 10회. 1789년 묘를 현륭원으로 옮긴 행차가 현륭원 원행의 첫 번째이며, 1795년 일곱 번째에 어머니와 함께 참배했다. 1800년까지 현륭원 원행은 총 13회였다.</desc>
+ <text x="20" y="32" class="section-label">정조의 지위</text>
+ <rect class="chronicle-bg" x="0" y="279" width="1240" height="120"/>
+ <rect class="chronicle-stripe" x="${eulmyoX-11}" y="73" width="22" height="299"/>
+ <path class="chronicle-guide" d="M${eulmyoX} 73V375"/>
+ <path class="chronicle-context" d="M${firstVisitX} 139V334 M${relocationX} 91V334"/>
+ <path class="chronicle-king" d="${royalPath}"/>
+ <text class="chronicle-rank" x="${startX}" y="204">탄생 · 왕손</text>
+ <text class="chronicle-rank" x="${lifeYear(1759)+9}" y="150">왕세손</text>
+ <text class="chronicle-rank" x="${lifeYear(1775)-12}" y="119" text-anchor="end">대리청정</text>
+ <text class="dim" x="${lifeYear(1775)-12}" y="141" text-anchor="end">1775</text>
+ <text class="chronicle-rank" x="${firstVisitX+13}" y="73">국왕</text>
+ <circle class="chronicle-dot" cx="${crisisX}" cy="170" r="5"/>
+ <circle class="chronicle-dot" cx="${lifeYear(1764)}" cy="170" r="5"/>
+ <circle class="chronicle-dot" cx="${relocationX}" cy="91" r="5"/>
+ <circle class="chronicle-dot" cx="${endX}" cy="91" r="5"/>
+ <text class="chronicle-event" x="${crisisX-7}" y="199" text-anchor="end">임오화변</text>
+ <text class="chronicle-event" x="${lifeYear(1764)+8}" y="199">효장세자 후사 입적</text>
+ <text class="chronicle-event" x="${firstVisitX+11}" y="120">즉위 · 묘를 영우원으로 높이다</text>
+ <text class="chronicle-event" x="${relocationX-9}" y="149" text-anchor="end">현륭원으로 이장</text>
+ <text class="dim" x="${endX}" y="74" text-anchor="end">정조 사망</text>
+ <text class="chronicle-feature" x="${eulmyoX}" y="50" text-anchor="middle">을묘원행</text>
+ <text class="chronicle-event" x="${eulmyoX}" y="126" text-anchor="middle">모자가 함께 참배</text>
+ <path class="chronicle-axis" fill="none" d="M${crisisX} 215v9H${eulmyoX}v-9"/>
+ <text class="time-span" x="${(crisisX+eulmyoX)/2}" y="215" text-anchor="middle">사도세자 사후 33년</text>
+ <path class="chronicle-axis" d="M${startX} 247H${endX}"/>
+ ${lifeTicks.map(year=>`<path class="chronicle-axis" d="M${lifeYear(year)} 247v5"/><text class="${year===1795?'year':'dim'}" x="${lifeYear(year)}" y="269" text-anchor="middle">${year}</text>`).join('')}
 
-const afterStart = 1795;
-const afterYear = year => 215 + (year - afterStart) * 46;
-const afterTrips = new Map();
-hyullyungwonJourneys.forEach((journey, index) => {
- if (journey.year <= afterStart) return;
- const trips = afterTrips.get(journey.year) || [];
- trips.push(index + 1);
- afterTrips.set(journey.year, trips);
-});
-const afterStartX = afterYear(afterStart);
-const kingDeathX = afterYear(1800);
-const motherDeathX = afterYear(1815);
-const burialX = afterYear(1816);
-
-$('afterVisits').innerHTML = [...afterTrips].map(([year,trips]) =>
- '<li><strong>'+year+'년</strong>'+trips.join('·')+'차</li>').join('');
-$('afterChart').innerHTML = `
- <title id="afterChartTitle">1795년 환궁 이후 두 사람의 시간</title>
- <desc id="afterChartDesc">1795년 모자가 현륭원에서 함께 참배하고 창덕궁으로 돌아왔다. 정조는 1796년 한 차례, 1797년 두 차례, 1798년과 1799년, 1800년에 각각 한 차례 현륭원을 찾아 여섯 차례 더 원행했다. 1800년 사망 뒤 현륭원 동쪽에 건릉을 조성했다. 혜경궁 홍씨의 생전 현륭원 참배는 1795년 한 차례였다. 1815년 창경궁에서 세상을 떠난 뒤 1816년 사도세자와 현륭원에 합장되었다. 오늘날 융릉이다.</desc>
- <rect x="0" y="53" width="1230" height="125" fill="#315853" opacity=".045"/>
- <rect x="0" y="187" width="1230" height="140" fill="#843f2d" opacity=".045"/>
- <path class="joint-axis" d="M${afterStartX} 42H${burialX}"/>
- ${[1795,1800,1805,1810,1815,1816].map(year=>`
-  <text class="axis-year${year===1795?' start-year':''}" x="${afterYear(year)}" y="28" text-anchor="middle">${year}</text>
-  <path class="guide" d="M${afterYear(year)} 43V${year===1795?246:323}"/>
- `).join('')}
- <path class="joint-axis" d="M${afterStartX} 42V246"/>
- <text class="lane-name" x="25" y="105">정조</text>
- <text class="lane-total king-text" x="25" y="136">여섯 차례 더 원행</text>
- <path class="king-line" d="M${afterStartX} 119H${kingDeathX}"/>
- <circle class="shared-dot" cx="${afterStartX}" cy="119" r="5"/>
- ${[...afterTrips].map(([year,trips])=>{
-  const x = afterYear(year);
-  return `
-   ${trips.length>1?`<path class="king-line" d="M${x} 119v-18"/>`:''}
-   ${trips.map((_,index)=>`<circle class="visit-dot" cx="${x}" cy="${119-index*18}" r="6.2"/>`).join('')}
-   <text class="visit-number" x="${x}" y="148" text-anchor="middle">${trips.join('·')}차</text>
-   ${year===1800?'':`<text class="event-detail" x="${x}" y="168" text-anchor="middle">${year}</text>`}
-  `;
- }).join('')}
- <path class="king-line" d="M${kingDeathX+10} 119h10" opacity=".65"/>
- <text class="event-title king-text" x="${kingDeathX+31}" y="115">1800년 · 정조가 세상을 떠나다</text>
- <text class="event-detail" x="${kingDeathX+31}" y="140">현륭원 동쪽에 건릉을 조성하다</text>
-
- <text class="lane-name" x="25" y="230">혜경궁 홍씨</text>
- <text class="lane-total mother-text" x="25" y="259">생전의 유일한 참배</text>
- <path class="mother-line" d="M${afterStartX} 246H${motherDeathX}"/>
- <path class="mother-line after-death" d="M${motherDeathX} 246H${burialX}"/>
- <circle class="burial-mark" cx="${afterStartX}" cy="246" r="6"/>
- <circle class="death-dot" cx="${motherDeathX}" cy="246" r="5"/>
- <path class="burial-mark" d="M${burialX} 238l8 8 -8 8 -8 -8Z"/>
- <text class="event-title mother-text" x="${afterStartX+16}" y="225">1795년 · 남편의 묘에 서다</text>
- <text class="event-title mother-text" x="${motherDeathX-12}" y="225" text-anchor="end">1815년 · 창경궁에서 세상을 떠나다</text>
- <path class="mother-line" d="M${burialX} 254v17"/>
- <text class="event-title mother-text" x="${burialX}" y="294" text-anchor="end">1816년 · 현륭원에 사도세자와 합장</text>
- <text class="event-detail" x="${burialX}" y="315" text-anchor="end">오늘날의 융릉</text>
+ <text x="20" y="307" class="section-label">참배와 원행</text>
+ <text class="chronicle-event" x="${firstVisitX-15}" y="326" text-anchor="end">수은묘 첫 참배</text>
+ <text class="dim" x="${firstVisitX-15}" y="348" text-anchor="end">1776년 2월 · 왕세손</text>
+ <circle class="chronicle-visit" cx="${firstVisitX}" cy="334" r="5"/>
+ <path class="chronicle-period" d="M${firstVisitX+12} 319H${relocationX-13}v30H${firstVisitX+12}Z"/>
+ <text class="chronicle-event" x="${(firstVisitX+relocationX)/2}" y="339" text-anchor="middle">영우원 원행 10회</text>
+ <text class="dim" x="${(firstVisitX+relocationX)/2}" y="367" text-anchor="middle">배봉산 · 즉위 후부터 이장 전까지</text>
+ <text class="chronicle-event" x="${relocationX}" y="307">현륭원 원행 13회</text>
+ <path class="chronicle-visit-line" d="M${relocationX+6} 334H${endX}" opacity=".55"/>
+ ${visits.map(lifeVisit).join('')}
+ <text class="dim" x="${relocationX}" y="367" text-anchor="middle">천봉</text>
+ <text class="year" x="${eulmyoX}" y="367" text-anchor="middle">제7차</text>
+ <text class="dim" x="${endX}" y="367" text-anchor="middle">제13차</text>
 `;
 
 const select=$;
