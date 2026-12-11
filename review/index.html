@@ -130,41 +130,6 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 .life-sources{display:flex;flex-wrap:wrap;gap:.15rem 1.15rem;margin:.5rem 0 0}
 .life-sources .sources{font-size:13px}
 
-#road{--outward:var(--page-rust);--return:var(--page-green);--stay:var(--page-muted)}
-.road-composition{margin:0}
-.road-map{
- position:relative;width:min(100%, 1220px, max(720px, 103svh));margin:0 auto;
- aspect-ratio:16/9;background:#e1c69e;box-shadow:0 0 0 1px #9a795a7a;
-}
-.road-map img,.road-map svg{display:block;position:absolute;inset:0;width:100%;height:100%}
-.road-map img{object-fit:contain}
-.road-map svg text{font-family:system-ui,sans-serif}
-.route-out{color:var(--outward)}
-.route-in{color:var(--return)}
-.route-stay{color:var(--stay)}
-.road-line{fill:none;stroke:currentColor;stroke-width:3.7;stroke-linecap:round}
-.road-line.route-in{stroke-dasharray:9 7}
-.road-arrow{fill:currentColor}
-.road-rail-caption{fill:currentColor;font-size:22px;font-weight:760;paint-order:stroke;stroke:#f1d8af;stroke-width:5;stroke-linejoin:round}
-.road-leader{fill:none;stroke:#554633;stroke-width:1.55;stroke-dasharray:4 4}
-.road-pin{fill:#f8edcd;stroke:#443020;stroke-width:2}
-.road-stop-name{fill:#352517;font-size:27px;font-weight:740}
-.road-stop-index{fill:#fbf0d9;font-size:18px;font-weight:800}
-.road-stop-disc{fill:#352517}
-.road-key{display:none}
-.road-days,.road-footer{width:100%}
-.road-date{display:block;font-size:clamp(12px,1.1vw,16px);font-weight:750;line-height:1.2}
-.road-days h2{font:670 clamp(14px,1.32vw,19px)/1.24 AppleMyungjo,"Songti SC",serif;margin:.28rem 0;color:#30271d}
-.road-days p{font-size:clamp(12px,1vw,14px);line-height:1.4;margin:.18rem 0;color:#524434}
-.road-references{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem 1.05rem;margin-block:.45rem 0;font-size:12px;color:#685843}
-.road-references .sources{font-size:inherit}
-@media(max-width:500px){
- .road-map svg .road-rail-caption,.road-map svg .road-stop-name{display:none}
- .road-stop-index{font-size:23px}
- .road-key{display:flex;flex-wrap:wrap;gap:.15rem .7rem;padding:.5rem 0 0;margin:0;list-style:none;color:#4e3928;font-size:12px}
- .road-key b{color:#783b2d}
-}
-
 .life-legend{display:flex;flex-wrap:wrap;gap:.15em 1em;margin:0;padding:0;list-style:none;color:#544736;font-size:12px;line-height:1.5}
 .life-legend li{display:flex;align-items:center;gap:.4em;white-space:nowrap}
 .life-legend li::before{content:"";display:inline-block;width:.65em;height:.65em;border-radius:50%;background:var(--page-green)}
@@ -239,37 +204,55 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 .life-chart .chronicle-guide{stroke:var(--page-rust);stroke-width:1;stroke-dasharray:3 4;opacity:.55}
 .life-chart .chronicle-bg{fill:#eee5d5}
 
-.road-composition{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:.8rem clamp(16px,2vw,32px);align-items:start}
-.road-map{width:100%}
-.road-reading{display:flex;flex-wrap:wrap;gap:.4rem 1.05rem;list-style:none;margin:.65rem 0 0;padding:0;font-size:clamp(11px,1vw,14px)}
-.road-reading b{font-size:1.05em;padding-right:.25em}
-.road-records{--date-width:3.2rem;--track-width:clamp(100px,10vw,156px);min-width:0;border-top:2px solid var(--page-rule)}
-.road-table-head,.road-days li{display:grid;grid-template-columns:var(--date-width) var(--track-width) minmax(0,1fr);gap:clamp(7px,1vw,12px);align-items:center}
-.road-table-head{padding:.38rem .42rem;color:var(--page-muted);font-size:12px;font-weight:700}
-.road-columns{display:grid;grid-template-columns:repeat(6,1fr);text-align:center}
-.road-days{display:block;margin:0;padding:0;list-style:none}
-.road-days li{position:relative;border:0;border-top:1px solid var(--page-rule);padding:.46rem .42rem;min-height:3.6rem}
-.road-days .main-stop{background:#eadcc7}
-.road-days h2{font-size:clamp(15px,1.35vw,20px);margin:0 0 .13em}
-.road-days p{font-size:clamp(12px,1vw,14px);line-height:1.34;margin:0}
-.road-mini{display:block;width:100%;overflow:visible;background:repeating-linear-gradient(90deg,transparent 0 calc(16.666% - 1px),#8e765426 calc(16.666% - 1px) 16.666%)}
-.road-mini path{fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
-.road-mini .road-mini-arrow,.road-mini circle{fill:currentColor}
-.road-mini .road-mini-arrow{stroke:none}
-.road-footer{grid-column:1/-1;margin-block:0}
+
 @media(max-width:1000px){
- .kin-spread,.road-composition{display:block}
- .kin-context,.road-records{margin-top:1rem}
- .road-footer{margin-top:.65rem}
+ .kin-spread{display:block}
+ .kin-context{margin-top:1rem}
 }
 @media(max-width:530px){
  .kin-portrait{height:60px;width:55px}
  .kin-lane[data-tone="blood"]{left:20%}
  .kin-lane[data-tone="succession"]{left:80%}
- .road-records{--date-width:2.15rem;--track-width:99px}
- .road-days li,.road-table-head{padding-inline:.18rem}
- .road-days li{min-height:3.85rem}
 }
+
+.menu-title{display:grid;align-content:start;overflow-wrap:normal}
+.menu-title span{white-space:nowrap}
+@media(max-width:600px){
+ #contents #links{grid-auto-columns:minmax(164px,1fr)}
+}
+#road{--outward:#893c29;--return:#265751;--visit:#73501f;--map-paper:#faf0d9}
+.road-composition{
+ margin:0 auto;width:min(100%,max(930px,124svh));
+}
+.road-pan{overflow-x:auto}
+.road-pan:focus-visible{outline:2px solid var(--page-rust);outline-offset:3px}
+.road-map{position:relative;width:100%;aspect-ratio:16/9;min-width:760px;background:#e1c69e}
+.road-map img,.road-map svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+.road-map img{object-fit:contain}
+.road-map svg{font-family:system-ui,sans-serif}
+.map-route-out{color:var(--outward)}
+.map-route-back{color:var(--return)}
+.map-route-visit{color:var(--visit)}
+.map-track{fill:none;stroke:currentColor;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}
+.map-track-underlay{fill:none;stroke:#fff2d4;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.map-track.map-route-back{stroke-dasharray:10 7}
+.map-track.map-route-visit{stroke-width:4}
+.map-arrow{fill:currentColor;stroke:#fff2d4;stroke-width:1.1;stroke-linejoin:round}
+.map-note-lead,.map-stop-lead{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.map-note-lead{stroke-width:1.8}
+.map-locator{fill:var(--map-paper);stroke:currentColor;stroke-width:2}
+.map-annotation-paper{fill:var(--map-paper);fill-opacity:.96;stroke:#9c80565f;stroke-width:1}
+.map-annotation-rule{stroke:currentColor;stroke-width:2}
+.map-note-date{font-size:14px;font-weight:760;fill:currentColor}
+.map-note-title{font:22px var(--page-serif);fill:#322519}
+.map-note-copy{fill:#493729;font-size:14px}
+.map-group-title{fill:var(--page-ink);font:24px var(--page-serif)}
+.map-group-rule{stroke:#ad906951;stroke-width:1}
+.map-stop{fill:#3a2b1e;font-size:17px;font-weight:750;paint-order:stroke;stroke:var(--map-paper);stroke-width:5;stroke-linejoin:round}
+.map-key-label{fill:currentColor;font-size:15px;font-weight:760}
+.road-references{display:flex;gap:.2rem 1rem;flex-wrap:wrap;margin-top:.55rem;color:var(--page-muted);font-size:12px}
+.road-references .sources{font-size:inherit}
+@media(max-width:850px){.road-composition{width:100%}}
 </style><main id="intro">
 <div id="track"><div id="stage"><section class="intro"><div><blockquote class="quote quote-tremor"><span>흔들지 마라,</span><span>어지러워 못 견디겠다.</span></blockquote><cite>사도세자의 유언</cite></div><a class="cue" href="#imoh">↓ 스크롤하여 계속</a></section>
 <section class="intro" id="imoh"><img class="back" src="scenes/journey-v2/intro-centered-courtyard.webp" alt=""><img style="width:76%;top:25%" src="scenes/journey-v2/intro-imo-brush.png" alt="임오화변"><img id="intro-chest" style="width:22%;top:45%" src="scenes/journey-v2/intro-dwiju.webp" alt="뒤주">  <canvas id="intro-rain" aria-hidden="true"></canvas>
@@ -363,54 +346,87 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 </div>
 <div id="road">
  <figure class="road-composition">
-  <div class="road-artwork">
-  <div class="road-map">
-   <img src="scenes/route/eulmyo-wide.jpg" width="1672" height="941" alt="왼쪽 창덕궁에서 한강 배다리를 건너 시흥을 지나 오른쪽 화성행궁과 현륭원까지 이어지는 노정도 원화">
-   <svg viewBox="0 0 1250 703.125" role="img" aria-labelledby="roadMapTitle roadMapDesc">
-    <title id="roadMapTitle">을묘원행의 가는 길과 돌아오는 길</title>
-    <desc id="roadMapDesc">창덕궁에서 노량 배다리, 시흥행궁, 사근평을 거쳐 화성행궁에 도착한다. 현륭원을 다녀온 뒤 화성에서 사근평, 시흥, 노량을 거쳐 창덕궁으로 돌아온다.</desc>
-    <g text-anchor="middle">
-     <path class="road-leader" d="M90 189 V218 L59 419"/><circle class="road-pin" cx="59" cy="430" r="5"/><path class="road-leader" d="M287 189 V218 L309 513"/><circle class="road-pin" cx="309" cy="524" r="5"/><path class="road-leader" d="M495 189 V218 L541 444"/><circle class="road-pin" cx="541" cy="455" r="5"/><path class="road-leader" d="M864 189 V218 L865 356"/><circle class="road-pin" cx="865" cy="367" r="5"/><path class="road-leader" d="M1153 189 V218 L1180 319"/><circle class="road-pin" cx="1180" cy="330" r="5"/>
-     <text class="road-rail-caption route-out" x="433" y="51">가는 길 · 윤2월 9–10일</text>
-     <text class="road-rail-caption route-stay" x="1034" y="51">현륭원 참배 · 12일</text>
-     <path class="road-line route-out" d="M90 153H853"/>
-     <path class="road-line route-stay" d="M874 153H1144"/>
-     <path class="road-line route-in" d="M864 153V183H99"/>
-     <path class="road-arrow route-out" d="M854 153l-11 -6v12z M388 153l-11 -6v12z"/>
-     <path class="road-arrow route-in" d="M89 183l11 -6v12z M602 183l11 -6v12z"/>
-     <path class="road-arrow route-stay" d="M1147 153l-11 -6v12z M875 153l11 -6v12z"/>
-     <path class="road-arrow route-stay" d="M1017 153l9 -5v10z M1052 153l-9 -5v10z"/>
-     <text class="road-rail-caption route-in" x="442" y="216">← 돌아오는 길 · 15–16일</text>
-     <circle class="road-stop-disc" cx="90" cy="89" r="14"/><text class="road-stop-index" x="90" y="95">1</text><text class="road-stop-name" x="90" y="128">창덕궁</text><circle class="road-pin" cx="90" cy="153" r="4"/><circle class="road-stop-disc" cx="287" cy="89" r="14"/><text class="road-stop-index" x="287" y="95">2</text><text class="road-stop-name" x="287" y="128">노량 배다리</text><circle class="road-pin" cx="287" cy="153" r="4"/><circle class="road-stop-disc" cx="495" cy="89" r="14"/><text class="road-stop-index" x="495" y="95">3</text><text class="road-stop-name" x="495" y="128">시흥행궁</text><circle class="road-pin" cx="495" cy="153" r="4"/><circle class="road-stop-disc" cx="681" cy="89" r="14"/><text class="road-stop-index" x="681" y="95">4</text><text class="road-stop-name" x="681" y="128">사근평</text><circle class="road-pin" cx="681" cy="153" r="4"/><circle class="road-stop-disc" cx="864" cy="89" r="14"/><text class="road-stop-index" x="864" y="95">5</text><text class="road-stop-name" x="864" y="128">화성행궁</text><circle class="road-pin" cx="864" cy="153" r="4"/><circle class="road-stop-disc" cx="1153" cy="89" r="14"/><text class="road-stop-index" x="1153" y="95">6</text><text class="road-stop-name" x="1153" y="128">현륭원</text><circle class="road-pin" cx="1153" cy="153" r="4"/>
+  <div class="road-pan" tabindex="0" role="region" aria-label="을묘원행 노정 원화와 날짜별 사건">
+   <div class="road-map">
+    <img src="scenes/route/eulmyo-wide.jpg" width="1672" height="941" alt="창덕궁부터 노량 배다리, 시흥, 화성행궁, 현륭원까지 이어지는 노정 원화">
+    <svg viewBox="0 0 1250 703.125" role="img" aria-labelledby="roadMapTitle roadMapDesc">
+     <title id="roadMapTitle">여드레의 이동 경로와 날짜별 사건을 겹쳐 읽는 노정도</title>
+     <desc id="roadMapDesc">가는 길은 9일 창덕궁에서 노량 배다리를 건너 시흥행궁에 묵고, 10일 사근평을 지나 화성행궁에 닿았다. 11일 과거와 시상, 12일 현륭원 참배와 서장대 훈련, 13일 봉수당 회갑 진찬, 14일 쌀 나눔과 양로연, 활쏘기와 매화포가 이어졌다. 15일 화성을 떠나 사근평과 안양교를 지나 시흥에 묵고, 16일 노량 배다리를 지나 창덕궁으로 환궁했다.</desc>
+    <path class="map-track-underlay" d="M61 429C102 469 149 492 192 516Q248 521 311 521L445 517Q483 502 537 486Q610 475 667 470Q729 441 811 452L861 450"/><path class="map-track map-route-out" d="M61 429C102 469 149 492 192 516Q248 521 311 521L445 517Q483 502 537 486Q610 475 667 470Q729 441 811 452L861 450"/>
+    <path class="map-track-underlay" d="M861 461L811 463Q745 453 667 483Q593 484 537 503Q494 513 446 529L311 536Q245 536 188 528Q117 497 61 441"/><path class="map-track map-route-back" d="M861 461L811 463Q745 453 667 483Q593 484 537 503Q494 513 446 529L311 536Q245 536 188 528Q117 497 61 441"/>
+    <path class="map-track-underlay" d="M861 437Q938 430 1025 406Q1106 371 1178 321Q1128 368 1033 420Q933 451 865 449"/><path class="map-track map-route-visit" d="M861 437Q938 430 1025 406Q1106 371 1178 321Q1128 368 1033 420Q933 451 865 449"/>
+     <path class="map-arrow map-route-out" d="M260 521l-14 -7v14z M690 461l-15 -2 5 13z"/>
+     <path class="map-arrow map-route-visit" d="M1095 368l-16 3 7 10z M1058 412l16 1 -5 -12z"/>
+     <path class="map-arrow map-route-back" d="M406 532l13 -7v14z M610 490l15 4 -3 -13z"/>
+     <g color="#56402a">
+      <path class="map-stop-lead" d="M61 409V422"/><circle class="map-locator" cx="61" cy="429" r="4.3"/><text class="map-stop" x="47" y="403">창덕궁</text>
+     <path class="map-stop-lead" d="M311 497V515"/><circle class="map-locator" cx="311" cy="521" r="4.3"/><text class="map-stop" x="286" y="492">노량 배다리</text>
+     <path class="map-stop-lead" d="M537 446V480"/><circle class="map-locator" cx="537" cy="486" r="4.3"/><text class="map-stop" x="501" y="439">시흥행궁</text>
+     <path class="map-stop-lead" d="M667 444V464"/><circle class="map-locator" cx="667" cy="470" r="4.3"/><text class="map-stop" x="647" y="438">사근평</text>
+     <path class="map-stop-lead" d="M861 404V444"/><circle class="map-locator" cx="861" cy="450" r="4.3"/><text class="map-stop" x="840" y="397">화성행궁</text>
+     <path class="map-stop-lead" d="M1178 287V315"/><circle class="map-locator" cx="1178" cy="321" r="4.3"/><text class="map-stop" x="1112" y="279">현륭원</text>
+     </g>
+     <g class="map-route-out"><path class="map-track" d="M30 49h31"/><text class="map-key-label" x="70" y="55">가는 길 9–10일</text></g>
+     <g class="map-route-visit"><path class="map-track" d="M30 79h31"/><text class="map-key-label" x="70" y="85">현륭원 왕복 12일</text></g>
+     <g class="map-route-back"><path class="map-track map-route-back" d="M30 109h31"/><text class="map-key-label" x="70" y="115">돌아오는 길 15–16일</text></g>
+    <g class="map-route-back" role="group" aria-label="16일 창덕궁 환궁">
+     <path class="map-note-lead" d="M110 256V325L61 429"/>
+     <rect class="map-annotation-paper" x="24" y="168" width="219" height="88" rx="2"/>
+     <path class="map-annotation-rule" d="M24 168v88"/>
+     <text class="map-note-date" x="38" y="193">16일</text>
+     <text class="map-note-title" x="78" y="194">창덕궁 환궁</text>
+     <text class="map-note-copy" x="38" y="217"><tspan x="38" dy="0">노량에서 점심을 들고</tspan><tspan x="38" dy="16">배다리를 건너 궁으로</tspan></text>
     </g>
-   </svg>
-  </div>
-  <ul class="road-key" aria-label="지도 속 장소 번호"><li><b>1</b> 창덕궁</li><li><b>2</b> 노량 배다리</li><li><b>3</b> 시흥행궁</li><li><b>4</b> 사근평</li><li><b>5</b> 화성행궁</li><li><b>6</b> 현륭원</li></ul>
-  <ul class="road-reading" aria-label="날짜별 이동선을 읽는 법">
-   <li class="route-out"><b>→</b> 9–10일 · 화성으로</li>
-   <li class="route-stay"><b>●</b> 11–14일 · 화성에 머묾</li>
-   <li class="route-in"><b>←</b> 15–16일 · 창덕궁으로</li>
-  </ul>
-  </div>
-  <div class="road-records">
-   <div class="road-table-head">
-    <span>날짜</span>
-    <div class="road-columns" aria-label="지도 속 주요 경유지 1부터 6까지"><span>①</span><span>②</span><span>③</span><span>④</span><span>⑤</span><span>⑥</span></div>
-    <span>장소와 사건</span>
+    <g class="map-route-out" role="group" aria-label="9일 출궁과 도강">
+     <path class="map-note-lead" d="M311 581V536"/>
+     <rect class="map-annotation-paper" x="126" y="581" width="229" height="88" rx="2"/>
+     <path class="map-annotation-rule" d="M126 581v88"/>
+     <text class="map-note-date" x="140" y="606">9일</text>
+     <text class="map-note-title" x="180" y="607">출궁과 도강</text>
+     <text class="map-note-copy" x="140" y="630"><tspan x="140" dy="0">창덕궁에서 출발해 배다리를 건너</tspan><tspan x="140" dy="16">시흥행궁에 묵다</tspan></text>
+    </g>
+    <g class="map-route-back" role="group" aria-label="15일 귀경길에 오르다">
+     <path class="map-note-lead" d="M537 572V503"/>
+     <rect class="map-annotation-paper" x="420" y="572" width="228" height="88" rx="2"/>
+     <path class="map-annotation-rule" d="M420 572v88"/>
+     <text class="map-note-date" x="434" y="597">15일</text>
+     <text class="map-note-title" x="474" y="598">귀경길에 오르다</text>
+     <text class="map-note-copy" x="434" y="621"><tspan x="434" dy="0">사근평·안양교를 거쳐</tspan><tspan x="434" dy="16">시흥행궁에 묵다</tspan></text>
+    </g>
+    <g class="map-route-out" role="group" aria-label="10일 화성행궁에 닿다">
+     <path class="map-note-lead" d="M861 571V460"/>
+     <rect class="map-annotation-paper" x="729" y="571" width="234" height="88" rx="2"/>
+     <path class="map-annotation-rule" d="M729 571v88"/>
+     <text class="map-note-date" x="743" y="596">10일</text>
+     <text class="map-note-title" x="783" y="597">화성행궁에 닿다</text>
+     <text class="map-note-copy" x="743" y="620"><tspan x="743" dy="0">사근평에서 쉬어</tspan><tspan x="743" dy="16">저녁에 화성에 도착하다</tspan></text>
+    </g>
+    <g class="map-route-visit" role="group" aria-label="12일 모자가 함께 참배">
+     <path class="map-note-lead" d="M1156 164V228L1178 321"/>
+     <rect class="map-annotation-paper" x="996" y="76" width="222" height="88" rx="2"/>
+     <path class="map-annotation-rule" d="M996 76v88"/>
+     <text class="map-note-date" x="1010" y="101">12일</text>
+     <text class="map-note-title" x="1050" y="102">모자가 함께 참배</text>
+     <text class="map-note-copy" x="1010" y="125"><tspan x="1010" dy="0">현륭원에서 참배한 뒤</tspan><tspan x="1010" dy="16">서장대에서 군사훈련을 살피다</tspan></text>
+    </g>
+     <g class="map-route-visit" role="group" aria-label="11일, 13일, 14일 화성행궁에서 열린 행사">
+      <path class="map-note-lead" d="M856 220V259L814 327V363L861 387"/>
+      <rect class="map-annotation-paper" x="550" y="34" width="399" height="186" rx="2"/>
+      <path class="map-annotation-rule" d="M550 34v186"/>
+      <text class="map-group-title" x="567" y="69">화성행궁에서 열린 일</text>
+      <path class="map-group-rule" d="M565 81h369 M565 123h369 M565 165h369"/>
+      <text class="map-note-date" x="567" y="106">11일</text><text class="map-note-title" x="609" y="107">과거와 시상</text>
+      <text class="map-note-copy" x="730" y="105">우화관·낙남헌</text>
+      <text class="map-note-date" x="567" y="148">13일</text><text class="map-note-title" x="609" y="149">회갑 진찬</text>
+      <text class="map-note-copy" x="730" y="147">봉수당 · 혜경궁의 회갑연</text>
+      <text class="map-note-date" x="567" y="190">14일</text><text class="map-note-title" x="609" y="191">사미와 양로연</text>
+      <text class="map-note-copy" x="757" y="190">쌀 나눔 · 활쏘기 · 매화포</text>
+     </g>
+    </svg>
    </div>
-   <ol class="road-days" aria-label="1795년 윤2월 9일부터 16일까지의 일정">
-    <li class="route-out"><span class="road-date">9일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="창덕궁 → 노량 배다리 → 시흥행궁"><path d="M8 18H56"/><path class="road-mini-arrow" d="M38.0 18L32.0 14v8z"/><circle cx="8" cy="18" r="2.5"/><circle cx="32" cy="18" r="2.5"/><circle cx="56" cy="18" r="4.6"/></svg><div><h2>출궁과 도강</h2><p>노량 배다리로 한강을 건너 시흥행궁에 묵다.</p></div></li>
-    <li class="route-out"><span class="road-date">10일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="시흥행궁 → 사근평 → 화성행궁"><path d="M56 18H104"/><path class="road-mini-arrow" d="M86.0 18L80.0 14v8z"/><circle cx="56" cy="18" r="2.5"/><circle cx="80" cy="18" r="2.5"/><circle cx="104" cy="18" r="4.6"/></svg><div><h2>화성행궁 도착</h2><p>사근평에서 점심을 들고 저녁에 화성에 닿다.</p></div></li>
-    <li class="route-stay"><span class="road-date">11일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="화성행궁에서 머무름"><circle cx="104" cy="18" r="4.6"/></svg><div><h2>과거와 시상</h2><p>우화관·낙남헌에서 문무과 별시와 시상을 하다.</p></div></li>
-    <li class="route-stay main-stop"><span class="road-date">12일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="화성행궁 → 현륭원 → 화성행궁"><path d="M104 20Q116.0 2 128 13Q116.0 30 104 20"/><path class="road-mini-arrow" d="M128 13l-6 -5 -2 4z"/><circle cx="104" cy="20" r="2.5"/><circle cx="128" cy="13" r="2.5"/></svg><div><h2>모자가 함께 참배</h2><p>현륭원 참배 후 서장대에서 주야 군사훈련을 살피다.</p></div></li>
-    <li class="route-stay"><span class="road-date">13일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="화성행궁에서 머무름"><circle cx="104" cy="18" r="4.6"/></svg><div><h2>회갑 진찬</h2><p>봉수당에서 혜경궁의 회갑 잔치를 열다.</p></div></li>
-    <li class="route-stay"><span class="road-date">14일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="화성행궁에서 머무름"><circle cx="104" cy="18" r="4.6"/></svg><div><h2>사미·양로연·활쏘기</h2><p>쌀을 나누고 양로연을 연 뒤, 득중정에서 활쏘기와 매화포를 선보이다.</p></div></li>
-    <li class="route-in"><span class="road-date">15일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="화성행궁 → 사근평 → 시흥행궁"><path d="M104 18H56"/><path class="road-mini-arrow" d="M74.0 18L80.0 14v8z"/><circle cx="104" cy="18" r="2.5"/><circle cx="80" cy="18" r="2.5"/><circle cx="56" cy="18" r="4.6"/></svg><div><h2>귀경 첫날</h2><p>사근평과 안양교를 지나 시흥행궁에 묵다.</p></div></li>
-    <li class="route-in"><span class="road-date">16일</span><svg class="road-mini" viewBox="0 0 136 36" role="img" aria-label="시흥행궁 → 노량 배다리 → 창덕궁"><path d="M56 18H8"/><path class="road-mini-arrow" d="M26.0 18L32.0 14v8z"/><circle cx="56" cy="18" r="2.5"/><circle cx="32" cy="18" r="2.5"/><circle cx="8" cy="18" r="4.6"/></svg><div><h2>창덕궁 환궁</h2><p>노량에서 점심을 들고 배다리를 건너 환궁하다.</p></div></li>
-   </ol>
   </div>
-  <figcaption class="road-footer road-references">
-   <span>지도와 일정의 번호가 같은 장소를 가리킨다. 경유지 간 거리는 실제 비례를 따르지 않는다.</span>
+  <figcaption class="road-references">
+   <span>1795년 윤2월 9–16일 · 주요 경유지와 이동 방향을 원화에 겹쳐 표시했다.</span>
    <a class="sources" href="https://jsg.aks.ac.kr/dir/view?dataId=JSG_K2-2897">『원행을묘정리의궤』</a>
    <a class="sources" href="https://www.suwon.go.kr/common-upload/visitsuwon/2016visit_down.pdf#page=67">수원화성박물관 8일 일정</a>
   </figcaption>
@@ -422,15 +438,15 @@ html{scroll-snap-type:none}#track{height:730svh}#stage{position:sticky;top:0;hei
 <script>
 const $ = id => document.getElementById(id);
 const chapters = {
- kin: { title:'두 갈래의 가족, 하나의 왕위', summary:'임오화변은 왜 일어났고, 그 뒤 모자가 함께 묘소에 가기까지 왜 33년이 걸렸을까.' },
- life: { title:'아버지에게 이르는 권한', summary:'1752–1800 · 정조의 생애와 사도세자 묘를 찾은 시간' },
- road: { title:'여드레의 길을 펼치다', summary:'1795년 윤2월 9–16일 · 창덕궁에서 화성으로, 다시 창덕궁으로' }
+ kin: { title:'두 갈래의 가족, 하나의 왕위', menuLines:['두 갈래의 가족,','하나의 왕위'], summary:'임오화변은 왜 일어났고, 그 뒤 모자가 함께 묘소에 가기까지 왜 33년이 걸렸을까.' },
+ life: { title:'아버지에게 이르는 권한', menuLines:['아버지에게','이르는 권한'], summary:'1752–1800 · 정조의 생애와 사도세자 묘를 찾은 시간' },
+ road: { title:'여드레의 길을 펼치다', menuLines:['여드레의 길을','펼치다'], summary:'1795년 윤2월 9–16일 · 창덕궁에서 화성으로, 다시 창덕궁으로' }
 };
 const chapterIds = Object.keys(chapters);
 $('links').innerHTML = chapterIds.map((id,index) => `
  <a id="toc-${id}" href="#${id}">
   <span class="menu-index">0${index+1}</span>
-  <span>${chapters[id].title}</span>
+  <span class="menu-title">${chapters[id].menuLines.map(line=>`<span>${line}</span>`).join('')}</span>
   <span class="menu-meta">
    <span class="menu-returned-label" id="returned-${id}" hidden>방금 본 장</span>
    <span class="menu-arrow" aria-hidden="true">→</span>
